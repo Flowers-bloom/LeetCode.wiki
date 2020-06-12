@@ -10,4 +10,5 @@
 - [二叉树](https://github.com/Flowers-bloom/LeetCode/wiki/BinaryTree)
 - [递归](https://github.com/Flowers-bloom/LeetCode/wiki/Recursion)
 - [树搜索](https://github.com/Flowers-bloom/LeetCode/wiki/TreeSearch)
+- [贪心策略](https://github.com/Flowers-bloom/LeetCode/wiki/greed)
 - [动态规划](https://github.com/Flowers-bloom/LeetCode/wiki/DynamicProgramming)
