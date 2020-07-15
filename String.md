@@ -65,3 +65,96 @@ class Solution {
     }
 }
 ```
+
+# 赎金信
+## 题目描述
+给定一个赎金信 (ransom) 字符串和一个杂志(magazine)字符串，判断第一个字符串 ransom 能不能由第二个字符串 magazines 里面的字符构成。如果可以构成，返回 true ；否则返回 false。
+
+(题目说明：为了不暴露赎金信字迹，要从杂志上搜索各个需要的字母，组成单词来表达意思。杂志字符串中的每个字符只能在赎金信字符串中使用一次。)
+
+注意：
+
+你可以假设两个字符串均只含有小写字母。
+- canConstruct("a", "b") -> false
+- canConstruct("aa", "ab") -> false
+- canConstruct("aa", "aab") -> true
+
+## 题解
+该题巧妙地利用了整形数组结构作为了字母 -> 个数的映射表，通过映射表得出杂志中的字母是否够用。
+
+```java
+class Solution {
+    public boolean canConstruct(String ransomNote, String magazine) {
+        int[] letter = new int[26]; // 小写字母26个
+
+        for (int i=0; i<magazine.length(); i++) {
+            char c = magazine.charAt(i);
+            letter[c - 'a']++;
+        }
+
+        for (int i=0; i<ransomNote.length(); i++) {
+            int j = ransomNote.charAt(i) - 'a';
+            letter[j]--;
+
+            if (letter[j] < 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+```
+
+# 字符串中的第一个唯一字符
+## 题目描述
+给定一个字符串，找到它的第一个不重复的字符，并返回它的索引。如果不存在，则返回 -1。
+
+示例：
+```
+s = "leetcode"
+返回 0
+
+s = "loveleetcode"
+返回 2
+```
+
+提示：你可以假定该字符串只包含小写字母。
+
+## 题解
+同样使用字母 -> 个数的映射表，但巧妙地存储数组元素的值，即可很好地解决该题。
+
+```java
+class Solution {
+    public int firstUniqChar(String s) {
+        int[] map = new int[26]; // 下标为字母ASCII码值，数组元素值为字符串唯一元素的下标，-1表示不唯一的元素
+
+        for (int i=0; i<s.length(); i++) {
+            int j = s.charAt(i) - 'a';
+
+            if (map[j] == 0) {
+                map[j] = i+1;
+            }else if (map[j] > 0) {
+                map[j] = -1;
+            } 
+        }
+
+        //System.out.println(Arrays.toString(map));
+
+        int k = -1;
+        for (int i=0; i<26; i++) {
+            if (map[i] > 0) {
+                if (k == -1) {
+                    k = map[i];
+                }else if(map[i] < k) {
+                    k = map[i];
+                }
+            }
+        }
+
+        k = (k == -1) ? -1 : k-1;
+
+        return k;
+    }
+}
+```
