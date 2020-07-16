@@ -158,3 +158,80 @@ class Solution {
     }
 }
 ```
+
+# 复原IP地址
+## 题目描述
+给定一个只包含数字的字符串，复原它并返回所有可能的 IP 地址格式。
+
+有效的 IP 地址正好由四个整数（每个整数位于 0 到 255 之间组成），整数之间用 '.' 分隔。
+
+示例:
+```
+输入: "25525511135"
+输出: ["255.255.11.135", "255.255.111.35"]
+```
+
+## 题解
+该题没有更好的思路，只能采用模拟 + 暴力递归回溯。
+
+```java
+class Solution {
+    private List<String> res = new ArrayList<>();
+
+    public List<String> restoreIpAddresses(String s) {
+        if (s.equals("") || s.length() < 4) {
+            return res;
+        }
+
+        helper(new ArrayList<>(), s);
+
+        return res;
+    }
+
+    private void helper(List<Integer> list, String s) {
+        if (list.size() == 4 && s.equals("")) {
+            StringBuffer sb = new StringBuffer();
+
+            sb.append(list.get(0));
+            for (int i=1; i<4; i++) {
+                sb.append('.');
+                sb.append(list.get(i));
+            }
+
+            res.add(sb.toString());
+            return;
+        }
+
+        for (int i=1; i<=3; i++) {
+            String next = "";
+
+            if (s.length() < i) {
+                continue;
+            }else if (s.length() > i) {
+                next = s.substring(i);
+            }
+
+            String str = s.substring(0, i);
+
+            if (str.length() > 1 && str.charAt(0) == '0') {  // 注意像"00"这样的情况
+                continue;
+            }
+
+            //System.out.println(next);
+
+            int val = Integer.valueOf(str);
+            int len = next.length();
+            int size = list.size() + 1;
+
+            if (val > 255 || len < 4 - size || len > (4-size)*3) {
+                continue;
+            }
+
+            list.add(val);
+
+            helper(list, next);
+            list.remove(list.size()-1); 
+        }
+    }
+}
+```
