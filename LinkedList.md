@@ -34,7 +34,7 @@ class Solution {
             cur = rear;
         }
 
-        head.next = null;
+        head.next = null; // 注意别落
 
         return pre;
     }
