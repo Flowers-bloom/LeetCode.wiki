@@ -1,7 +1,13 @@
-> ASCII码  
+```
+1、ASCII码  
 大写字母（A-Z）：65-90  
 小写字母（a-z）：97-122  
 数字（0-9）：48-57  
+
+2、字符串分割函数split（）  
+当分割符是【.】【|】【+】【*】时，需要在加上"\\"，例如s.split("\\.")
+多字符串分割时，使用[]或|区分，例如s.split("[delimeter1, delimeter2]") 或者 s.split("delimeter1 | delimeter2")
+```
 
 # 字符串相乘
 ## 题目描述
@@ -232,6 +238,69 @@ class Solution {
             helper(list, next);
             list.remove(list.size()-1); 
         }
+    }
+}
+```
+
+# 基本计算器 II
+## 题目描述
+实现一个基本的计算器来计算一个简单的字符串表达式的值。
+
+字符串表达式仅包含非负整数，+， - ，*，/ 四种运算符和空格  。 整数除法仅保留整数部分。
+
+示例 :
+```
+输入: "3+2*2"
+输出: 7
+
+输入: " 3/2 "
+输出: 1
+
+输入: " 3+5 / 2 "
+输出: 5
+```
+
+说明：
+- 你可以假设所给定的表达式都是有效的。
+- 请不要使用内置的库函数 eval。
+
+## 题解
+该题大体思路是使用栈分别存储操作数和操作符，当前操作符比栈顶操作符优先级高时，直接计算。  
+由于本题没有括号，所以提供一种只需要一个栈的实现方法。核心在于记录前一个操作符，将+-的操作数直接存储，*/的操作数直接运算。最后，遍历累加栈中的值。
+
+```java
+class Solution {
+    public int calculate(String s) {
+        List<Integer> nums = new ArrayList<>();
+        
+        int res = 0, tmp = 0;
+        char c = '+'; // 第一个数默认是正数
+        char[] arr = s.toCharArray();
+        
+        for (int i=0; i<arr.length; i++) {
+            if (arr[i] >= '0') {
+                tmp = tmp * 10 + arr[i] - '0';
+            }
+
+            if (arr[i] < '0' && arr[i] != ' ' || i+1 == arr.length) { // +-*/和空格的ascii码都小于0
+                if (c == '+') {
+                    nums.add(0, tmp);
+                }else if (c == '-') {
+                    nums.add(0, -tmp);
+                }else {
+                    int t = (c == '*') ? nums.remove(0) * tmp : nums.remove(0) / tmp;
+                    nums.add(0, t);
+                }
+                c = arr[i];  // 记录当前符号
+                tmp = 0;     // 归0
+            }
+        }
+
+        for (int n : nums) {
+            res += n;
+        }
+
+        return res;
     }
 }
 ```
