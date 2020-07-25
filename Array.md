@@ -188,3 +188,99 @@ class Solution {
     }
 }
 ```
+
+# 螺旋矩阵 II
+给定一个正整数 n，生成一个包含 1 到 n2 所有元素，且元素按顺时针顺序螺旋排列的正方形矩阵。
+
+示例:
+```
+输入: 3
+输出:
+[
+ [ 1, 2, 3 ],
+ [ 8, 9, 4 ],
+ [ 7, 6, 5 ]
+]
+```
+
+## 题解
+该题完全考察数组、循环程序的熟练程序
+
+```java
+// 两种方式
+class Solution {
+    public int[][] generateMatrix(int n) {
+        int[][] matrix = new int[n][n];
+
+        int r = 0, c = 0, ans = 1, num = n*n, left = 0, right = n-1;
+        while (ans <= num) {
+            for (; ans <= num && c <= right; c++) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            for (--c, ++r; ans <= num && r < right; r++) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            for (; ans <= num && c > left; c--) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            for (; ans <= num && r > left; r--) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            //System.out.println(r + " " + c);
+
+            ++ r;
+            ++ c;
+            ++ left;
+            -- right;
+        }
+
+        return matrix;
+    }
+}
+
+class Solution {
+    public int[][] generateMatrix(int n) {
+        int[][] matrix = new int[n][n];
+
+        int r = 0, c = 0, ans = 1, num = n*n, left = 0, right = n-1;
+        while (ans <= num) {
+            for (; ans <= num && c <= right; c++) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            for (++r, --c; ans <= num && r <= right; r++) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            for (--r, --c; ans <= num && c >= left; c--) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            for (++c, --r; ans <= num && r > left; r--) {
+                //System.out.println(r + " " + c + " " + ans);
+                matrix[r][c] = ans++;
+            }
+
+            //System.out.println(r + " " + c);
+
+            ++ r;
+            ++ c;
+            ++ left;
+            -- right;
+        }
+
+        return matrix;
+    }
+}
+```
