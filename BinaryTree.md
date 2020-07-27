@@ -1,5 +1,10 @@
 ```
-二叉树递归问题的关键在于，从小树讨论到大树，从小问题过渡到大问题。确定了小树的递归逻辑，大树问题也就迎刃而解。
+二叉树递归问题的关键在于，从小树讨论到大树，从小问题过渡到大问题。确定了小树的递归逻辑，大树问题也就迎刃而解。  
+
+步骤：  
+1、确定递归函数返回值  
+2、确定递归终止条件  
+3、递归结点顺序和具体流程 
 ```
 
 # [验证二叉搜索树](https://github.com/Flowers-bloom/LeetCode/wiki/验证二叉搜索树)
@@ -93,4 +98,219 @@
         5
          \
           6
+```
+
+# 平衡二叉树
+## 题目描述
+给定一个二叉树，判断它是否是高度平衡的二叉树。
+
+本题中，一棵高度平衡二叉树定义为：
+> 一个二叉树每个节点 的左右两个子树的高度差的绝对值不超过1。
+
+示例 :
+```
+给定二叉树 [3,9,20,null,null,15,7]
+
+    3
+   / \
+  9  20
+    /  \
+   15   7
+返回 true 。
+
+给定二叉树 [1,2,2,3,3,null,null,4,4]
+
+       1
+      / \
+     2   2
+    / \
+   3   3
+  / \
+ 4   4
+返回 false 。
+```
+
+## 题解
+该题比较抽象，不太容易想到
+
+```java
+class Solution {
+    public boolean isBalanced(TreeNode root) {
+        return getHeight(root) != -1;
+    }
+
+    private int getHeight(TreeNode root) {
+        if (root == null) {
+            return 0;
+        }
+
+        int left = getHeight(root.left);
+        if (left == -1) return -1;
+
+        int right = getHeight(root.right);
+        if (right == -1) return -1;
+
+        //System.out.println(left + " " + right);
+
+        return Math.abs(left - right) > 1 ? -1 : Math.max(left, right) + 1; // -1剪枝
+    }
+}
+```
+
+# 二叉树的最小深度
+## 题目描述
+给定一个二叉树，找出其最小深度。
+
+最小深度是从根节点到最近叶子节点的最短路径上的节点数量。
+
+说明: 叶子节点是指没有子节点的节点。
+
+示例:
+```
+给定二叉树 [3,9,20,null,null,15,7],
+
+    3
+   / \
+  9  20
+    /  \
+   15   7
+返回它的最小深度  2.
+```
+
+## 题解
+注意该题求的是根结点到最近叶子结点的长度，对于左右子节点某一个为null的情况要另外处理，这与`求树的最大深度`还是有区别的。
+
+```java
+class Solution {
+
+    public int minDepth(TreeNode root) {
+        if (root == null) {
+            return 0;
+        }
+
+        // 某一子节点为null时，继续递归
+        if (root.left == null && root.right != null) {
+            return minDepth(root.right) + 1;
+        }
+
+        if (root.right == null && root.left != null) {
+            return minDepth(root.left) + 1;
+        }
+
+        return Math.min(minDepth(root.left), minDepth(root.right)) + 1;
+    }
+}
+```
+
+# 二叉树的所有路径
+## 题目描述
+给定一个二叉树，返回所有从根节点到叶子节点的路径。
+
+说明: 叶子节点是指没有子节点的节点。
+
+示例:
+```
+输入:
+
+   1
+ /   \
+2     3
+ \
+  5
+
+输出: ["1->2->5", "1->3"]
+解释: 所有根节点到叶子节点的路径为: 1->2->5, 1->3
+```
+
+## 题解
+注意该题还是以叶节点为终点，而不是null。递归过程中生成字符串，只能借助+连接字符串。
+
+```java
+class Solution {
+    public List<String> binaryTreePaths(TreeNode root) {
+        List<String> res = new ArrayList<>();
+        if (root == null) {
+            return res;
+        }
+
+        traverse(res, root, "");
+
+        return res;
+    }
+
+    private void traverse(List<String> list, TreeNode root, String s) {
+        if (root.left != null) {
+            traverse(list, root.left, s + root.val + "->");
+        }
+
+        if (root.right != null) {
+            traverse(list, root.right, s + root.val + "->");
+        } 
+
+        if (root.left == null && root.right == null) {
+            list.add(s + root.val);
+        }
+    }
+}
+```
+
+# 二叉搜索树的最近公共祖先
+## 题目描述
+给定一个二叉搜索树, 找到该树中两个指定节点的最近公共祖先。
+
+百度百科中最近公共祖先的定义为：“对于有根树 T 的两个结点 p、q，最近公共祖先表示为一个结点 x，满足 x 是 p、q 的祖先且 x 的深度尽可能大（一个节点也可以是它自己的祖先）。”
+
+例如，给定如下二叉搜索树:  root = [6,2,8,0,4,7,9,null,null,3,5]
+![二叉树形状](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/binarysearchtree_improved.png)
+
+示例 :
+```
+输入: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8
+输出: 6 
+解释: 节点 2 和节点 8 的最近公共祖先是 6。
+
+输入: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4
+输出: 2
+解释: 节点 2 和节点 4 的最近公共祖先是 2, 因为根据定义最近公共祖先节点可以为节点本身。
+```
+
+说明:
+- 所有节点的值都是唯一的。
+- p、q 为不同节点且均存在于给定的二叉搜索树中。
+
+## 题解
+该题需要抓住二叉搜索树值的特性来解题。
+- 当前节点值都大于p，q节点值时，说明p，q在左子树上
+- 当前节点值都小于p，q节点值时，说明p，q在右子树上
+- 当前节点值与p，q节点值之差的积小于等于0时，说明该节点就是最近的祖先节点
+
+```java
+class Solution {
+    private TreeNode ancestor = null;
+    
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        getAncestor(root, p, q);
+
+        return ancestor;
+    }
+
+    private void getAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null) {
+            return;
+        }
+
+        if ((root.val - p.val) * (root.val - q.val) <= 0) {
+            ancestor = root;
+            return;
+        }
+
+        if (root.val - p.val > 0 && root.val - q.val > 0) {
+            getAncestor(root.left, p, q);
+        }
+
+        if (root.val - p.val < 0 && root.val - q.val < 0) {
+            getAncestor(root.right, p, q);
+        }
+    }
+}
 ```
