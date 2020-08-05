@@ -314,3 +314,44 @@ class Solution {
     }
 }
 ```
+
+# 把二叉搜索树转换为累加树
+## 题目描述
+给定一个二叉搜索树（Binary Search Tree），把它转换成为累加树（Greater Tree)，使得每个节点的值是原来的节点值加上所有大于它的节点值之和。
+
+例如：
+```
+输入: 原始二叉搜索树:
+              5
+            /   \
+           2     13
+
+输出: 转换为累加树:
+             18
+            /   \
+          20     13
+```
+
+## 题解
+二叉搜索树的中序遍历是一个递增序列，那么**遍历顺序为右根左时，得到的就是递减序列**。通过一个变量迭代得到较大值的累加和即可。
+
+```java
+class Solution {
+    int ans = 0; // 较大值的累加和
+
+    public TreeNode convertBST(TreeNode root) {
+        if (root != null) {
+            convertBST(root.right);
+
+            root.val += ans;
+            ans += (root.val - ans);
+
+            convertBST(root.left);
+
+            return root;
+        }
+
+        return null;
+    }
+}
+```
