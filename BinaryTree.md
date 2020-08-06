@@ -360,3 +360,79 @@ class Solution {
     }
 }
 ```
+
+# 另一个树的子树
+## 题目描述
+给定两个非空二叉树 s 和 t，检验 s 中是否包含和 t 具有相同结构和节点值的子树。s 的一个子树包括 s 的一个节点和这个节点的所有子孙。s 也可以看做它自身的一棵子树。
+
+示例 :
+```
+给定的树 s:
+
+     3
+    / \
+   4   5
+  / \
+ 1   2
+给定的树 t：
+
+   4 
+  / \
+ 1   2
+返回 true，因为 t 与 s 的一个子树拥有相同的结构和节点值。
+
+给定的树 s：
+
+     3
+    / \
+   4   5
+  / \
+ 1   2
+    /
+   0
+给定的树 t：
+
+   4
+  / \
+ 1   2
+返回 false。
+```
+
+## 题解
+该题有一下注意点：
+1、检验的是t是否是s的子树，**可能出现已经有父节点值相等的情况**，所以不能使用前序遍历，而应该使用后序遍历
+2、先找到目标点，再判断是否是子树，所以有两个递归
+
+```java
+class Solution {
+
+    public boolean isSubtree(TreeNode s, TreeNode t) {
+        if (s != null) {
+            boolean flag = isSubtree(s.left, t) || isSubtree(s.right, t);
+
+            if (flag) {
+                return flag;
+            }
+
+            if (s.val == t.val) {
+                return verify(s, t);
+            }
+        }
+
+        return t == null;
+    }
+
+    // 判断从当前节点开始，t是否是s的子树
+    private boolean verify(TreeNode s, TreeNode t) {
+        if (s == null && t == null) {
+            return true;
+        }
+
+        if (s == null || t == null || s.val != t.val) {
+            return false;
+        }else {
+            return verify(s.left, t.left) && verify(s.right, t.right);
+        }
+    }
+}
+```
