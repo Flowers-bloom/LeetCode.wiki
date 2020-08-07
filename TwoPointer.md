@@ -34,30 +34,30 @@ public class Solution {
 - 再使用一个指针从表头一步一步开始遍历，当该指针和慢指针相遇时就是环入口点
 
 ```java
-public class Solution {
-    public ListNode detectCycle(ListNode head) {
-        ListNode low=head, fast=head;
-        boolean flag = false;
-        while (low != null && fast != null && fast.next != null) {
-            low = low.next;
-            fast = fast.next.next;
-            if (low == fast) {
-                flag = true;
-                break;
-            }
-        }
-        if (!flag) {
-            return null;
-        }
-        while (true) {
-            if (head == fast) {
-                return head;
-            }
-            head = head.next;
-            fast = fast.next;
-        }
-    }
-}
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+     ListNode low=head, fast=head;
+             boolean flag = false;
+             while (low != null && fast != null && fast.next != null) {
+                 low = low.next;
+                 fast = fast.next.next;
+                 if (low == fast) {
+                     flag = true;
+                     break;
+                 }
+             }
+             if (!flag) {
+                 return null;
+             }
+             while (true) {
+                 if (head == fast) {
+                     return head;
+                 }
+                 head = head.next;
+                 fast = fast.next;
+             }
+         }
+    }
 ```
 
 # 有序数组的平方
