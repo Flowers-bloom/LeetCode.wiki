@@ -12,3 +12,4 @@
 - [树搜索](https://github.com/Flowers-bloom/LeetCode/wiki/TreeSearch)
 - [贪心策略](https://github.com/Flowers-bloom/LeetCode/wiki/Greed)
 - [动态规划](https://github.com/Flowers-bloom/LeetCode/wiki/DynamicProgramming)
+- [排序](https://github.com/Flowers-bloom/LeetCode/wiki/Sort)
