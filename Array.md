@@ -284,3 +284,103 @@ class Solution {
     }
 }
 ```
+
+# 和为K的子数组
+## 题目描述
+给定一个整数数组和一个整数 k，你需要找到该数组中和为 k 的连续的子数组的个数。
+
+示例 :
+```
+输入:nums = [1,1,1], k = 2
+输出: 2 , [1,1] 与 [1,1] 为两种不同的情况。
+```
+
+说明 :
+- 数组的长度为 [1, 20,000]。
+- 数组中元素的范围是 [-1000, 1000] ，且整数 k 的范围是 [-1e7, 1e7]。
+
+## 题解
+思路在于想到使用map优化对于每个i，在前面找到一个连续的序列与其之和为k这个步骤，同时理解sum[j] = sum[i] - k（sum[i]表示数组[0, i]区间的元素之和）。  
+此外，难点在于理解**map的实际含义**：**它表示在遍历数组过程中，对于每一个数组元素i，它前面有哪些前缀和以及数量**。并且注意，初始nums[0] + ... + nums[j] = k的情况处理，即要先在map中存入一个(0,1)键值对。
+
+```java
+class Solution {
+    public int subarraySum(int[] nums, int k) {
+        Map<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1); // nums[0] + ... + nums[j] = k的情况
+        int sum = 0, count = 0;
+
+        for (int n : nums) {
+            sum += n;
+
+            if (map.containsKey(sum - k)) {
+                count += map.get(sum - k);
+            }
+
+            map.put(sum, map.getOrDefault(sum, 0) + 1);
+        }
+
+        return count;
+    }
+}
+```
+
+# 和为目标值的最大数目不重叠非空子数组数目
+## 题目描述
+给你一个数组 nums 和一个整数 target 。
+
+请你返回 非空不重叠 子数组的最大数目，且每个子数组中数字和都为 target 。
+
+示例 ：
+```
+输入：nums = [1,1,1,1,1], target = 2
+输出：2
+解释：总共有 2 个不重叠子数组（加粗数字表示） [1,1,1,1,1] ，它们的和为目标值 2 。
+
+输入：nums = [-1,3,5,1,4,2,-9], target = 6
+输出：2
+解释：总共有 3 个子数组和为 6 。
+([5,1], [4,2], [3,5,1,4,2,-9]) 但只有前 2 个是不重叠的。
+
+输入：nums = [-2,6,6,3,5,4,1,2,8], target = 10
+输出：3
+
+输入：nums = [0,0,0], target = 0
+输出：3
+``` 
+
+提示：
+- 1 <= nums.length <= 10^5
+- -10^4 <= nums[i] <= 10^4
+- 0 <= target <= 10^6
+
+## 题解
+前缀和题型，思路在于使用map保存数组的前缀和。
+
+```java
+class Solution {
+    public int maxNonOverlapping(int[] nums, int target) {
+        // 前缀和：n[1], n[1] + n[2], n[1] + n[2] + n[3], ...
+        Map<Integer, Integer> map = new HashMap<>(); // 数组元素前缀和 => 1
+
+        int sum = 0, count = 0; // sum 前面所有元素之和 
+
+        for (int n : nums) {
+            sum += n;
+
+            // sum(0, i) - target = sum(0, j)
+            if (sum == target || map.containsKey(sum - target)) { 
+                // System.out.println(n);
+
+                ++ count;
+                sum = 0;
+                map.clear();
+            }
+
+            map.put(sum, 1);
+        }
+
+        return count;
+    }
+}
+```
