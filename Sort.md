@@ -1,4 +1,26 @@
 # 排序
+## 冒泡排序
+- 稳定排序
+- 时间复杂度O（n^2）
+
+```java
+public static void main(String[] args) {
+        int[] arr = new int[] {3,2,1,5,7,6};
+
+        for (int i=0; i<arr.length-1; i++) {  // 排序趟数
+            for (int j=0; j<arr.length-i-1; j++) {  // 两两进行比较，最值冒泡
+                if (arr[j] < arr[j+1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                }
+            }
+        }
+        
+        System.out.println(Arrays.toString(arr));
+    }
+```
+
 ## 快速排序
 - **不稳定排序**，是冒泡排序的优化版本
 - 平均时间复杂度O（n*logn）
