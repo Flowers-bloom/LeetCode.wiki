@@ -467,7 +467,7 @@ class Solution {
         // 保存叶子结点到 root左子树的距离的 List
         List<Integer> left = dfs(root.left,distance);
         for(int it : left){
-            if(++it > distance)
+            if(++it > distance) // ++it：叶子结点到其父节点距离为 1
                 continue;
             list.add(it);
         }
