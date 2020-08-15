@@ -436,3 +436,61 @@ class Solution {
     }
 }
 ```
+
+# [好叶子节点对的数量](https://leetcode-cn.com/problems/number-of-good-leaf-nodes-pairs/)
+## 题解
+该题关键在于如何正确计算出每个结点下左右子树到叶子结点的最小距离。
+
+```java
+class Solution {
+    private int ans=0;
+
+    public int countPairs(TreeNode root, int distance) {
+        dfs(root,distance);
+        return ans;
+    }
+
+    // dfs() 求当前节点下的 所有叶子结点到其的距离 组成的 List
+    private List<Integer> dfs(TreeNode root,int distance){ 
+        // 终止条件
+        if(root == null)
+            return new ArrayList();
+
+        if(root.left==null && root.right==null){
+            List<Integer> list = new ArrayList();
+            list.add(0);
+            return list;
+        }
+
+        List<Integer> list = new ArrayList();
+
+        // 保存叶子结点到 root左子树的距离的 List
+        List<Integer> left = dfs(root.left,distance);
+        for(int it : left){
+            if(++it > distance)
+                continue;
+            list.add(it);
+        }
+
+        // 保存叶子结点到 root右子树的距离的 List
+        List<Integer> right = dfs(root.right,distance);
+        for(int it : right){
+            if(++it > distance)
+                continue;
+            list.add(it);
+        }
+
+        // 计算root两子树下的叶子结点之间的距离，统计符合的个数。注意计算距离还需要 +2（因为root分别到root.left和root.right的距离未计算）
+        for(int l : left){
+            for(int r : right){
+                //System.out.println(root.val + " " + l + " " + r);
+
+                if(l+r+2 <= distance)
+                    ans++;
+            }
+        }
+
+        return list;
+    }
+}
+```
