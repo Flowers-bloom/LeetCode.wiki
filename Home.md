@@ -15,3 +15,4 @@
 - [排序](https://github.com/Flowers-bloom/LeetCode/wiki/Sort)
 - [双指针](https://github.com/Flowers-bloom/LeetCode/wiki/TwoPointer)
 - [前缀和](https://github.com/Flowers-bloom/LeetCode/wiki/PrefixSum)
+- [二分查找](https://github.com/Flowers-bloom/LeetCode/wiki/BinarySearch)
