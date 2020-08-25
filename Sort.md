@@ -60,10 +60,10 @@ public static void main(String[] args) {
         int mid = arr[low];
 
         while (low < high) {
-            while (low < high && arr[high] > mid) --high;
+            while (low < high && arr[high] >= mid) --high;
             arr[low] = arr[high];
 
-            while (low < high && arr[low] < mid) ++low;
+            while (low < high && arr[low] <= mid) ++low;
             arr[high] = arr[low];
 
             System.out.println(Arrays.toString(arr));
